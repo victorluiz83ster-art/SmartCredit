@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartCredit — Dashboard de Apoio à Análise de Risco</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-brand">Smart<span>Credit</span></div>
+    <div class="nav-links">
+      <a href="index.html" class="active">Dashboard</a>
+      <a href="solicitantes.html">Solicitantes</a>
+      <a href="analise.html">Análise de Crédito</a>
+    </div>
+    <div class="user-area">
+      <span id="usuarioLogado"></span>
+      <button type="button" class="btn btn-outline" id="btnSair">Sair</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1>Painel de Apoio à Análise de Risco de Crédito</h1>
+        <p id="statusApi">Verificando conexão com a API Flask...</p>
+      </div>
+      <a href="analise.html" class="btn btn-primary">+ Nova Análise de Risco</a>
+    </div>
+
+    <div id="alertaDashboard" class="alert"></div>
+
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Total de Análises</div>
+        <div class="kpi-value" id="kpiTotal">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Baixo Risco Estimado</div>
+        <div class="kpi-value" id="kpiAprovadas">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">% Baixo Risco</div>
+        <div class="kpi-value" id="kpiTaxa">0%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Score Estimado Médio</div>
+        <div class="kpi-value" id="kpiScore">0</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Histórico Recente de Avaliações (Apoio à Decisão)</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Solicitante</th>
+              <th>Valor Solicitado</th>
+              <th>Prazo</th>
+              <th>Prob. Risco</th>
+              <th>Score Estimado</th>
+              <th>Classificação de Risco</th>
+              <th>Revisão Humana</th>
+              <th>Data</th>
+            </tr>
+          </thead>
+          <tbody id="tabelaHistorico">
+            <tr>
+              <td colspan="9">Carregando histórico de análises...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Aviso Acadêmico, Revisão Humana, Privacidade/LGPD e Vieses</h2>
+      <p id="avisoAcademico" style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.55;">
+        <strong>Finalidade acadêmica e demonstrativa:</strong> Este sistema gera estimativas de risco
+        para fins educacionais e de apoio à análise, <strong>não substituindo o julgamento humano nem
+        constituindo decisão automatizada isolada</strong>. Toda avaliação requer <strong>revisão humana</strong>
+        e validação independente. Respeite os princípios de minimização, transparência e privacidade da
+        <strong>LGPD</strong> (evitando dados pessoais sensíveis reais em testes), e considere que modelos
+        treinados em bases históricas/educacionais (como o German Credit Data) podem apresentar
+        <strong>vieses algorítmicos</strong> ou limitações de aderência a cenários reais.
+      </p>
+    </section>
+  </main>
+
+  <script src="../javascript/config.js"></script>
+  <script src="../javascript/index.js"></script>
+</body>
+</html>

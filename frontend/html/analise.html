@@ -1,0 +1,156 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartCredit — Análise de Crédito</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-brand">Smart<span>Credit</span></div>
+    <div class="nav-links">
+      <a href="index.html">Dashboard</a>
+      <a href="solicitantes.html">Solicitantes</a>
+      <a href="analise.html" class="active">Análise de Crédito</a>
+    </div>
+    <div class="user-area">
+      <span id="usuarioLogado"></span>
+      <button type="button" class="btn btn-outline" id="btnSair">Sair</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1>Simulação e Estimativa de Risco de Crédito</h1>
+        <p>Ferramenta acadêmica e demonstrativa de apoio à análise — requer revisão humana, LGPD e atenção a vieses</p>
+      </div>
+    </div>
+
+    <div id="alertaAnalise" class="alert"></div>
+
+    <div class="two-col-grid">
+      <section class="card">
+        <h2>Parâmetros da Simulação</h2>
+        <form id="formAnalise">
+          <div class="form-group">
+            <label for="solicitanteSelect">Selecione o Solicitante</label>
+            <select id="solicitanteSelect" required>
+              <option value="">Carregando solicitantes...</option>
+            </select>
+          </div>
+
+          <div id="resumoPerfil" class="score-box" style="display: none;">
+            <strong>Perfil Financeiro do Solicitante</strong>
+            <div class="metric-list">
+              <div class="metric-item">
+                <span>Renda Mensal</span>
+                <strong id="perfilRenda">-</strong>
+              </div>
+              <div class="metric-item">
+                <span>Dívida Atual</span>
+                <strong id="perfilDivida">-</strong>
+              </div>
+              <div class="metric-item">
+                <span>Tempo de Emprego</span>
+                <strong id="perfilEmprego">-</strong>
+              </div>
+              <div class="metric-item">
+                <span>Histórico Inadimplência</span>
+                <strong id="perfilInadimplencia">-</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="valorSolicitado">Valor Simulado (R$)</label>
+            <input
+              type="number"
+              id="valorSolicitado"
+              step="0.01"
+              min="100"
+              value="10000"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="prazoMeses">Prazo Estimado (meses)</label>
+            <select id="prazoMeses" required>
+              <option value="6">6 meses</option>
+              <option value="12" selected>12 meses</option>
+              <option value="24">24 meses</option>
+              <option value="36">36 meses</option>
+              <option value="48">48 meses</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">
+            Executar Estimativa de Risco
+          </button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Resultado da Estimativa (Apoio à Revisão Humana)</h2>
+
+        <div id="placeholderResultado" style="color: var(--text-muted); padding: 2rem 0;">
+          Selecione um solicitante, defina o valor e o prazo simulados e clique em
+          <strong>Executar Estimativa de Risco</strong> para gerar o score estimado e o parecer de apoio.
+        </div>
+
+        <div id="painelResultado" style="display: none;">
+          <div class="score-box">
+            <div class="score-header">
+              <div>
+                <span style="font-size: 0.85rem; color: var(--text-muted);">SCORE ESTIMADO SMARTCREDIT</span>
+                <div class="score-number">
+                  <span id="resScore">0</span>
+                  <small style="font-size: 1rem; font-weight: 500;">/ 1000</small>
+                </div>
+              </div>
+              <span id="resBadge" class="badge">-</span>
+            </div>
+
+            <div class="progress-track">
+              <div class="progress-fill" id="barraScore"></div>
+            </div>
+
+            <p id="resJustificativa" style="font-size: 0.92rem; color: #334155;"></p>
+            <p id="resParecerHumano" style="font-size: 0.9rem; color: #0f172a; margin-top: 0.5rem; font-weight: 600;"></p>
+          </div>
+
+          <div class="metric-list">
+            <div class="metric-item">
+              <span>Classificação de Risco</span>
+              <strong id="resClassificacao">-</strong>
+            </div>
+            <div class="metric-item">
+              <span>Probabilidade de Risco</span>
+              <strong id="resProbabilidade">0%</strong>
+            </div>
+            <div class="metric-item">
+              <span>Comprometimento Mensal</span>
+              <strong id="resComprometimento">0%</strong>
+            </div>
+            <div class="metric-item">
+              <span>Motor / Origem</span>
+              <strong id="resOrigem">API Flask (SQLite)</strong>
+            </div>
+          </div>
+
+          <p id="resAvisoGovernanca" style="font-size: 0.84rem; color: var(--text-muted); margin-top: 1rem; line-height: 1.45;">
+            Finalidade acadêmica e demonstrativa: estimativa de apoio à análise de risco, não substitui
+            o julgamento humano nem constitui decisão automatizada isolada. Requer revisão humana,
+            atenção a vieses algorítmicos e observância à LGPD e à privacidade.
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="../javascript/config.js"></script>
+  <script src="../javascript/analise.js"></script>
+</body>
+</html>

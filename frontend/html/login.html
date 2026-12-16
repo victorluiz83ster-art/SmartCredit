@@ -1,0 +1,73 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartCredit — Acesso ao Sistema</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <div class="login-wrapper">
+    <div class="login-card">
+      <div class="login-header">
+        <h1>Smart<span>Credit</span></h1>
+        <p>Motor Inteligente de Análise de Crédito</p>
+      </div>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="tabLogin">Entrar</button>
+        <button type="button" class="tab-btn" id="tabRegistro">Criar Conta</button>
+      </div>
+
+      <div id="alertaAuth" class="alert"></div>
+
+      <form id="formLogin">
+        <div class="form-group">
+          <label for="loginEmail">E-mail</label>
+          <input
+            type="email"
+            id="loginEmail"
+            value="admin@smartcredit.com"
+            placeholder="seu@email.com"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="loginSenha">Senha</label>
+          <input
+            type="password"
+            id="loginSenha"
+            value="123456"
+            placeholder="••••••••"
+            required
+          />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+          Acessar Painel
+        </button>
+      </form>
+
+      <form id="formRegistro" style="display: none;">
+        <div class="form-group">
+          <label for="regNome">Nome Completo</label>
+          <input type="text" id="regNome" placeholder="Ex.: Ana Paula Souza" required />
+        </div>
+        <div class="form-group">
+          <label for="regEmail">E-mail</label>
+          <input type="email" id="regEmail" placeholder="ana@smartcredit.com" required />
+        </div>
+        <div class="form-group">
+          <label for="regSenha">Senha (mínimo 6 caracteres)</label>
+          <input type="password" id="regSenha" minlength="6" placeholder="••••••" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+          Cadastrar Analista
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="../javascript/config.js"></script>
+  <script src="../javascript/login.js"></script>
+</body>
+</html>

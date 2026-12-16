@@ -1,0 +1,237 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartCredit — Solicitantes</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-brand">Smart<span>Credit</span></div>
+    <div class="nav-links">
+      <a href="index.html">Dashboard</a>
+      <a href="solicitantes.html" class="active">Solicitantes</a>
+      <a href="analise.html">Análise de Crédito</a>
+    </div>
+    <div class="user-area">
+      <span id="usuarioLogado"></span>
+      <button type="button" class="btn btn-outline" id="btnSair">Sair</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1>Cadastro e Gestão de Solicitantes</h1>
+        <p>Registre, consulte, edite ou remova dados demonstrativos para apoio à análise de risco (finalidade acadêmica)</p>
+      </div>
+    </div>
+
+    <div id="alertaSolicitante" class="alert"></div>
+
+    <section class="card">
+      <h2>Novo Solicitante</h2>
+      <form id="formSolicitante">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="nome">Nome Completo</label>
+            <input type="text" id="nome" placeholder="Ex.: Mariana Costa" required />
+          </div>
+          <div class="form-group">
+            <label for="cpf">CPF</label>
+            <input type="text" id="cpf" maxlength="14" placeholder="000.000.000-00" required />
+          </div>
+          <div class="form-group">
+            <label for="idade">Idade</label>
+            <input type="number" id="idade" min="18" max="100" value="32" required />
+          </div>
+          <div class="form-group">
+            <label for="renda_mensal">Renda Mensal (R$)</label>
+            <input type="number" id="renda_mensal" step="0.01" min="1" placeholder="5500.00" required />
+          </div>
+          <div class="form-group">
+            <label for="divida_atual">Dívida Mensal Atual (R$)</label>
+            <input type="number" id="divida_atual" step="0.01" min="0" value="0" required />
+          </div>
+          <div class="form-group">
+            <label for="tempo_emprego_meses">Tempo de Emprego (meses)</label>
+            <input type="number" id="tempo_emprego_meses" min="0" value="24" required />
+          </div>
+          <div class="form-group">
+            <label for="historico_inadimplencia">Histórico de Inadimplência</label>
+            <select id="historico_inadimplencia">
+              <option value="0">0 — Sem restrições anteriores</option>
+              <option value="1">1 — Possui histórico de atraso/default</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Salvar Solicitante</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Base de Solicitantes Cadastrados</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nome</th>
+              <th>CPF</th>
+              <th>Idade</th>
+              <th>Renda Mensal</th>
+              <th>Dívida Atual</th>
+              <th>Emprego</th>
+              <th>Inadimplência</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tabelaSolicitantes">
+            <tr>
+              <td colspan="9">Carregando solicitantes...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <p style="font-size: 0.88rem; color: var(--text-muted);">
+        <strong>Aviso acadêmico, revisão humana, LGPD e vieses:</strong> Projeto demonstrativo de apoio
+        à análise de risco. Evite inserir dados pessoais reais ou sensíveis em testes, considere
+        possíveis vieses algorítmicos e submeta qualquer estimativa à revisão humana.
+      </p>
+    </section>
+  </main>
+
+  <script src="../javascript/config.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      if (!protegerPagina()) return;
+
+      const cpfInput = document.getElementById("cpf");
+      cpfInput.addEventListener("input", (e) => {
+        let v = e.target.value.replace(/\D/g, "").slice(0, 11);
+        v = v.replace(/(\d{3})(\d)/, "$1.$2");
+        v = v.replace(/(\d{3})(\d)/, "$1.$2");
+        v = v.replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+        e.target.value = v;
+      });
+
+      document
+        .getElementById("formSolicitante")
+        .addEventListener("submit", cadastrarSolicitante);
+
+      await carregarSolicitantes();
+    });
+
+    async function carregarSolicitantes() {
+      const tbody = document.getElementById("tabelaSolicitantes");
+      try {
+        const lista = await apiFetch("/solicitantes");
+        if (!lista.length) {
+          tbody.innerHTML = `<tr><td colspan="9">Nenhum solicitante cadastrado.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = lista
+          .map(
+            (s) => `
+            <tr>
+              <td>${s.id}</td>
+              <td><strong>${s.nome}</strong></td>
+              <td>${s.cpf}</td>
+              <td>${s.idade} anos</td>
+              <td>${formatarMoeda(s.renda_mensal)}</td>
+              <td>${formatarMoeda(s.divida_atual)}</td>
+              <td>${s.tempo_emprego_meses} meses</td>
+              <td>${Number(s.historico_inadimplencia) === 1 ? "Sim (1)" : "Não (0)"}</td>
+              <td style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+                <a href="analise.html?solicitante_id=${s.id}" class="btn btn-primary btn-sm">Analisar</a>
+                <button type="button" class="btn btn-outline btn-sm" style="color:#0f172a;border-color:#cbd5e1;" onclick="editarSolicitante(${s.id})">Editar</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="excluirSolicitante(${s.id})">Excluir</button>
+              </td>
+            </tr>
+          `
+          )
+          .join("");
+      } catch (erro) {
+        exibirAlerta("alertaSolicitante", erro.message, "error");
+      }
+    }
+
+    async function cadastrarSolicitante(e) {
+      e.preventDefault();
+      limparAlerta("alertaSolicitante");
+
+      const payload = {
+        nome: document.getElementById("nome").value.trim(),
+        cpf: document.getElementById("cpf").value.trim(),
+        idade: Number(document.getElementById("idade").value),
+        renda_mensal: Number(document.getElementById("renda_mensal").value),
+        divida_atual: Number(document.getElementById("divida_atual").value),
+        tempo_emprego_meses: Number(document.getElementById("tempo_emprego_meses").value),
+        historico_inadimplencia: Number(document.getElementById("historico_inadimplencia").value),
+      };
+
+      try {
+        await apiFetch("/solicitantes", {
+          method: "POST",
+          body: JSON.stringify(payload),
+        });
+
+        exibirAlerta("alertaSolicitante", "Solicitante cadastrado com sucesso!", "success");
+        e.target.reset();
+        await carregarSolicitantes();
+      } catch (erro) {
+        exibirAlerta("alertaSolicitante", erro.message, "error");
+      }
+    }
+
+    async function editarSolicitante(id) {
+      limparAlerta("alertaSolicitante");
+      try {
+        const atual = await apiFetch(`/solicitantes/${id}`);
+        const novaRenda = prompt(
+          `Atualizar renda mensal de ${atual.nome} (atual: ${atual.renda_mensal}):`,
+          atual.renda_mensal
+        );
+        if (novaRenda === null) return;
+
+        const novoHistorico = prompt(
+          `Histórico de inadimplência (0 = sem restrição, 1 = com histórico, atual: ${atual.historico_inadimplencia}):`,
+          atual.historico_inadimplencia
+        );
+        if (novoHistorico === null) return;
+
+        await apiFetch(`/solicitantes/${id}`, {
+          method: "PUT",
+          body: JSON.stringify({
+            renda_mensal: Number(novaRenda),
+            historico_inadimplencia: Number(novoHistorico),
+          }),
+        });
+
+        exibirAlerta("alertaSolicitante", "Dados do solicitante atualizados no banco SQLite!", "success");
+        await carregarSolicitantes();
+      } catch (erro) {
+        exibirAlerta("alertaSolicitante", erro.message, "error");
+      }
+    }
+
+    async function excluirSolicitante(id) {
+      limparAlerta("alertaSolicitante");
+      if (!confirm("Deseja remover este solicitante e suas análises vinculadas?")) return;
+      try {
+        await apiFetch(`/solicitantes/${id}`, { method: "DELETE" });
+        exibirAlerta("alertaSolicitante", "Solicitante excluído com sucesso!", "success");
+        await carregarSolicitantes();
+      } catch (erro) {
+        exibirAlerta("alertaSolicitante", erro.message, "error");
+      }
+    }
+  </script>
+</body>
+</html>
