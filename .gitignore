@@ -1,0 +1,34 @@
+﻿# SmartCredit - Arquivos ignorados pelo Git
+
+# Ambientes virtuais Python
+.venv/
+venv/
+env/
+
+# Caches e arquivos compilados do Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Caches de testes e ferramentas
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Bancos de dados locais
+*.db
+*.sqlite
+*.sqlite3
+
+# Arquivos de sistema operacional e IDE
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+
+# Segredos e configurações locais
+.env
+.env.*
+
+# Checkpoints do Jupyter Notebook
+.ipynb_checkpoints/
