@@ -1,4 +1,7 @@
-﻿# SmartCredit - Arquivos ignorados pelo Git
+
+# ==========================================
+# SmartCredit - Arquivos ignorados pelo Git
+# ==========================================
 
 # Ambientes virtuais Python
 .venv/
@@ -29,6 +32,7 @@ desktop.ini
 # Segredos e configurações locais
 .env
 .env.*
+!.env.example
 
 # Checkpoints do Jupyter Notebook
 .ipynb_checkpoints/
